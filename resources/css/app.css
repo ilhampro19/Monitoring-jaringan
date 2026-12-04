@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Design System — Portal NOC Itjen Kemendagri
+   Gunakan kelas-kelas di bawah ini agar tampilan konsisten di semua halaman.
+   ========================================================================== */
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-800 antialiased;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    ::selection {
+        @apply bg-primary-100 text-primary-900;
+    }
+
+    /* Fokus keyboard yang jelas (aksesibilitas) */
+    :focus-visible {
+        @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white;
+    }
+
+    /* Scrollbar halus */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: theme('colors.slate.300') transparent;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    /* ---------- Tipografi halaman ---------- */
+    .page-title {
+        @apply text-lg font-bold tracking-tight text-slate-900;
+    }
+    .page-subtitle {
+        @apply mt-0.5 text-sm text-slate-500;
+    }
+    .section-title {
+        @apply text-sm font-semibold text-slate-900;
+    }
+    .section-subtitle {
+        @apply mt-0.5 text-xs text-slate-500;
+    }
+    .eyebrow {
+        @apply text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+    }
+
+    /* ---------- Kartu ---------- */
+    .card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-card;
+    }
+    .card-header {
+        @apply flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4;
+    }
+    .card-body {
+        @apply p-5;
+    }
+    .card-footer {
+        @apply flex items-center justify-end gap-2 border-t border-slate-100 bg-slate-50/60 px-5 py-3;
+    }
+
+    /* ---------- Tombol ---------- */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+    .btn-sm {
+        @apply gap-1.5 px-3 py-1.5 text-xs;
+    }
+    .btn-lg {
+        @apply px-5 py-2.5 text-sm;
+    }
+    .btn-icon {
+        @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+    }
+    .btn-primary {
+        @apply bg-primary-700 text-white shadow-sm hover:bg-primary-800 focus-visible:ring-primary-500 active:bg-primary-900;
+    }
+    .btn-secondary {
+        @apply border border-slate-300 bg-white text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-50 focus-visible:ring-primary-500;
+    }
+    .btn-ghost {
+        @apply text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-primary-500;
+    }
+    .btn-danger {
+        @apply bg-red-600 text-white shadow-sm hover:bg-red-700 focus-visible:ring-red-500;
+    }
+    .btn-danger-soft {
+        @apply border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 focus-visible:ring-red-500;
+    }
+    .btn-success {
+        @apply bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 focus-visible:ring-emerald-500;
+    }
+    .btn-success-soft {
+        @apply border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 focus-visible:ring-emerald-500;
+    }
+    .btn-gold {
+        @apply bg-gold-500 text-primary-950 shadow-sm hover:bg-gold-400 focus-visible:ring-gold-500;
+    }
+
+    /* ---------- Formulir ---------- */
+    .form-label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+    .form-label-required::after {
+        content: ' *';
+        @apply text-red-500;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+        @apply block w-full rounded-lg border-slate-300 bg-white text-sm text-slate-900 shadow-sm placeholder:text-slate-400 transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500;
+    }
+    .form-input-error {
+        @apply border-red-400 focus:border-red-500 focus:ring-red-500/20;
+    }
+    .form-checkbox {
+        @apply h-4 w-4 rounded border-slate-300 text-primary-700 focus:ring-primary-500;
+    }
+    .form-hint {
+        @apply mt-1.5 text-xs text-slate-500;
+    }
+    .form-error {
+        @apply mt-1.5 text-xs font-medium text-red-600;
+    }
+
+    /* ---------- Badge / Label status ---------- */
+    .badge {
+        @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold leading-4;
+    }
+    .badge-neutral {
+        @apply border-slate-200 bg-slate-100 text-slate-700;
+    }
+    .badge-primary {
+        @apply border-primary-200 bg-primary-50 text-primary-700;
+    }
+    .badge-success {
+        @apply border-emerald-200 bg-emerald-50 text-emerald-700;
+    }
+    .badge-warning {
+        @apply border-amber-200 bg-amber-50 text-amber-800;
+    }
+    .badge-danger {
+        @apply border-red-200 bg-red-50 text-red-700;
+    }
+    .badge-info {
+        @apply border-sky-200 bg-sky-50 text-sky-700;
+    }
+    .badge-gold {
+        @apply border-gold-200 bg-gold-50 text-gold-800;
+    }
+
+    /* ---------- Tabel ---------- */
+    .table-wrapper {
+        @apply overflow-x-auto;
+    }
+    .data-table {
+        @apply min-w-full text-sm;
+    }
+    .data-table thead {
+        @apply border-b border-slate-200 bg-slate-50;
+    }
+    .data-table th {
+        @apply whitespace-nowrap px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+    }
+    .data-table td {
+        @apply px-4 py-3 align-middle text-slate-700;
+    }
+    .data-table tbody tr {
+        @apply border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/70;
+    }
+
+    /* ---------- Tab ---------- */
+    .tab-list {
+        @apply flex gap-1 overflow-x-auto border-b border-slate-200;
+    }
+    .tab {
+        @apply -mb-px inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-slate-500 transition hover:border-slate-300 hover:text-slate-800;
+    }
+    .tab-active {
+        @apply border-primary-700 text-primary-800 hover:border-primary-700 hover:text-primary-800;
+    }
+    .tab-count {
+        @apply rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600;
+    }
+    .tab-active .tab-count {
+        @apply bg-primary-100 text-primary-800;
+    }
+
+    /* ---------- Alert inline ---------- */
+    .alert {
+        @apply flex items-start gap-3 rounded-lg border px-4 py-3 text-sm;
+    }
+    .alert-info {
+        @apply border-primary-200 bg-primary-50 text-primary-900;
+    }
+    .alert-success {
+        @apply border-emerald-200 bg-emerald-50 text-emerald-900;
+    }
+    .alert-warning {
+        @apply border-amber-200 bg-amber-50 text-amber-900;
+    }
+    .alert-danger {
+        @apply border-red-200 bg-red-50 text-red-900;
+    }
+
+    /* ---------- Lain-lain ---------- */
+    .code-chip {
+        @apply inline-block rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs text-slate-700;
+    }
+    .link {
+        @apply font-medium text-primary-700 underline-offset-2 transition hover:text-primary-900 hover:underline;
+    }
+    .divider {
+        @apply border-t border-slate-100;
+    }
+}
