@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\AuditTrailService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -208,7 +209,7 @@ class SlaReportController extends Controller
         if ($resolvedTickets->count() > 0) {
             $sumMinutes = 0;
             foreach ($resolvedTickets as $t) {
-                $sumMinutes += max(1, \Illuminate\Support\Carbon::parse($t->created_at)->diffInMinutes(\Illuminate\Support\Carbon::parse($t->resolved_at)));
+                $sumMinutes += max(1, Carbon::parse($t->created_at)->diffInMinutes(Carbon::parse($t->resolved_at)));
             }
             $avgMttr = round($sumMinutes / $resolvedTickets->count(), 1);
         }

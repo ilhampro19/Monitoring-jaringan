@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Device;
 use App\Models\MonitoringLog;
 use App\Models\NetworkAlert;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Process;
@@ -14,7 +15,7 @@ class NetworkPingService
     public function __construct(
         protected ?NotificationDispatcherService $dispatcher = null
     ) {
-        $this->dispatcher = $dispatcher ?? new NotificationDispatcherService();
+        $this->dispatcher = $dispatcher ?? new NotificationDispatcherService;
     }
 
     /**
@@ -276,7 +277,7 @@ class NetworkPingService
                     ]);
                 }
             } elseif ($openOutage) {
-                $startedAt = \Illuminate\Support\Carbon::parse($openOutage->down_started_at);
+                $startedAt = Carbon::parse($openOutage->down_started_at);
                 $duration = max(1, (int) $startedAt->diffInMinutes(now()));
 
                 DB::table('network_outage_events')

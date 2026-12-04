@@ -1,15 +1,9 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import PageHeader from '@/Components/PageHeader';
+import { getRoleMeta } from '@/lib/formatters';
 import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { Building2, Check, Plus, Save, Shield, Sliders, Users } from 'lucide-react';
-
-const ROLE_BADGE = {
-    leader: { label: 'Pimpinan (Irjen)', cls: 'badge-gold' },
-    admin: { label: 'Admin NOC', cls: 'badge-danger' },
-    technician: { label: 'Teknisi Jaringan', cls: 'badge-primary' },
-    auditor: { label: 'Auditor TIK', cls: 'badge-success' },
-};
 
 export default function Index({
     users = [],
@@ -129,7 +123,7 @@ export default function Index({
                                     </thead>
                                     <tbody>
                                         {users.map((u) => {
-                                            const roleMeta = ROLE_BADGE[u.role] ?? { label: u.role, cls: 'badge-neutral' };
+                                            const roleMeta = getRoleMeta(u.role);
 
                                             return (
                                                 <tr key={u.id}>
@@ -138,7 +132,7 @@ export default function Index({
                                                         <p className="text-xs text-slate-500">{u.email}</p>
                                                     </td>
                                                     <td>
-                                                        <span className={`badge ${roleMeta.cls}`}>{roleMeta.label}</span>
+                                                        <span className={`badge ${roleMeta.badge}`}>{roleMeta.label}</span>
                                                     </td>
                                                     <td className="text-xs text-slate-700">
                                                         <p className="font-mono">{u.nip || '—'}</p>

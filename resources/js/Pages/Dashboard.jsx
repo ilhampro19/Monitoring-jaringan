@@ -4,6 +4,7 @@ import EmptyState from '@/Components/EmptyState';
 import PageHeader from '@/Components/PageHeader';
 import StatCard from '@/Components/StatCard';
 import StatusBadge from '@/Components/StatusBadge';
+import { latencyTone } from '@/lib/formatters';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -23,16 +24,6 @@ import {
 } from 'lucide-react';
 
 const AUTO_PING_INTERVAL = 30;
-
-function latencyTone(ms) {
-    if (ms > 80) {
-        return 'text-red-600';
-    }
-    if (ms > 50) {
-        return 'text-amber-600';
-    }
-    return 'text-emerald-600';
-}
 
 export default function Dashboard({ stats, devices, recentAlerts }) {
     const { auth } = usePage().props;

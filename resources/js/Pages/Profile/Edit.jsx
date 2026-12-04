@@ -2,6 +2,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import InputError from '@/Components/InputError';
 import Modal from '@/Components/Modal';
 import PageHeader from '@/Components/PageHeader';
+import { getInitials, getRoleMeta } from '@/lib/formatters';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useRef, useState } from 'react';
 import {
@@ -15,49 +16,27 @@ import {
     Lock,
     Mail,
     Phone,
-    Shield,
     Trash2,
     User,
-    Wrench,
 } from 'lucide-react';
 
-const ROLE_MAP = {
-    leader: { label: 'Pimpinan (Irjen)', badge: 'badge-gold', icon: Shield },
-    admin: { label: 'Admin NOC', badge: 'badge-danger', icon: Shield },
-    technician: { label: 'Teknisi Jaringan', badge: 'badge-primary', icon: Wrench },
-    auditor: { label: 'Auditor TIK', badge: 'badge-success', icon: Eye },
-    viewer: { label: 'Pegawai', badge: 'badge-neutral', icon: Eye },
-};
-
 function RoleBadge({ role }) {
-    const { label, badge, icon: Icon } = ROLE_MAP[role] ?? ROLE_MAP.viewer;
+    const { label, badge } = getRoleMeta(role);
 
-    return (
-        <span className={`badge ${badge}`}>
-            <Icon className="h-3 w-3" aria-hidden="true" />
-            {label}
-        </span>
-    );
+    return <span className={`badge ${badge}`}>{label}</span>;
 }
 
 function AvatarCard({ user }) {
-    const initials = user.name
-        .split(' ')
-        .filter(Boolean)
-        .map((w) => w[0])
-        .join('')
-        .slice(0, 2)
-        .toUpperCase();
-
+    const initials = getInitials(user.name);
     const avatarUrl = user.avatar ? `/storage/${user.avatar}` : null;
 
     return (
         <div className="card flex flex-col items-center p-6 text-center">
             <div className="mb-4">
                 {avatarUrl ? (
-                    <img src={avatarUrl} alt={user.name} className="h-20 w-20 rounded-2xl border border-slate-200 object-cover shadow-sm" />
+                    <img src={avatarUrl} alt={user.name} className="h-20 w-20 rounded-xl border border-slate-200 object-cover" />
                 ) : (
-                    <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-600 to-primary-900 text-2xl font-bold text-white shadow-sm">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-primary-800 text-2xl font-bold text-white">
                         {initials}
                     </div>
                 )}

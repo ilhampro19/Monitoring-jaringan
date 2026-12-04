@@ -3,6 +3,7 @@ import BmnExtendedPanel from '@/Components/Modules/BmnExtendedPanel';
 import EmptyState from '@/Components/EmptyState';
 import PageHeader from '@/Components/PageHeader';
 import StatCard from '@/Components/StatCard';
+import { formatRupiah } from '@/lib/formatters';
 import { Head, router } from '@inertiajs/react';
 import {
     AlertTriangle,
@@ -35,9 +36,6 @@ export default function Index({
             { preserveState: true, preserveScroll: true, replace: true },
         );
     };
-
-    const formatRupiah = (val) =>
-        new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val);
 
     const filterTabs = [
         { key: 'all', label: 'Semua Kondisi' },

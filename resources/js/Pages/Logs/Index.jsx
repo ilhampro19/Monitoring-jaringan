@@ -2,6 +2,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import DeviceTypeIcon from '@/Components/DeviceTypeIcon';
 import EmptyState from '@/Components/EmptyState';
 import PageHeader from '@/Components/PageHeader';
+import Pagination from '@/Components/Pagination';
 import StatusBadge from '@/Components/StatusBadge';
 import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
@@ -153,24 +154,7 @@ export default function Index({ logs, devices, filters }) {
                         />
                     )}
 
-                    {logs.links && logs.links.length > 3 && (
-                        <nav className="flex items-center justify-center gap-1 border-t border-slate-100 px-5 py-4" aria-label="Navigasi halaman">
-                            {logs.links.map((link, i) => (
-                                <Link
-                                    key={i}
-                                    href={link.url || '#'}
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
-                                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                                        link.active
-                                            ? 'bg-primary-700 text-white shadow-sm'
-                                            : link.url
-                                                ? 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                                                : 'cursor-not-allowed text-slate-300'
-                                    }`}
-                                />
-                            ))}
-                        </nav>
-                    )}
+                    <Pagination links={logs.links} className="border-t border-slate-100 px-5 py-4" />
                 </section>
             </div>
         </AuthenticatedLayout>

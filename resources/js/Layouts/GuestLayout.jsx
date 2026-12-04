@@ -1,17 +1,12 @@
 import ApplicationLogo from '@/Components/ApplicationLogo';
 import { Link } from '@inertiajs/react';
 
-/**
- * Layout untuk halaman tamu (lupa sandi, reset sandi, verifikasi email, dll).
- */
 export default function GuestLayout({ title, description, children }) {
     return (
-        <div className="flex min-h-screen flex-col bg-slate-50">
-            <div className="h-1 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600" aria-hidden="true" />
-
+        <div className="flex min-h-screen flex-col border-t-2 border-gold-500 bg-slate-50">
             <div className="flex flex-1 flex-col items-center justify-center px-5 py-10">
                 <Link href="/" className="mb-8 flex items-center gap-3 rounded-lg">
-                    <ApplicationLogo className="h-12 w-12" />
+                    <ApplicationLogo className="h-11 w-11" />
                     <div className="leading-tight">
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-gold-700">Inspektorat Jenderal</p>
                         <p className="text-base font-bold text-slate-900">Kementerian Dalam Negeri</p>

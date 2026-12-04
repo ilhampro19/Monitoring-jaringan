@@ -1,6 +1,7 @@
 import ApplicationLogo from '@/Components/ApplicationLogo';
 import Dropdown from '@/Components/Dropdown';
 import Modal from '@/Components/Modal';
+import { getInitials, getRoleMeta } from '@/lib/formatters';
 import { Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import {
@@ -23,24 +24,10 @@ import {
     ShieldCheck,
     Ticket,
     User as UserIcon,
-    Wrench,
     X,
     XCircle,
 } from 'lucide-react';
 
-/* ─────────────────────────────────────────────────────────────
- * Konfigurasi peran & navigasi
- * ───────────────────────────────────────────────────────────── */
-
-const ROLE_INFO = {
-    leader: { label: 'Pimpinan (Irjen)', badge: 'badge-gold', dot: 'bg-gold-400' },
-    admin: { label: 'Admin NOC', badge: 'badge-danger', dot: 'bg-red-400' },
-    technician: { label: 'Teknisi Jaringan', badge: 'badge-primary', dot: 'bg-sky-400' },
-    auditor: { label: 'Auditor TIK', badge: 'badge-success', dot: 'bg-emerald-400' },
-    default: { label: 'Pegawai', badge: 'badge-neutral', dot: 'bg-slate-400' },
-};
-
-/** Item navigasi yang tersedia. `label` dapat disesuaikan per peran. */
 const NAV = {
     dashboard: { route: 'dashboard', active: 'dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     devices: { route: 'devices.index', active: 'devices.*', icon: Server, label: 'Perangkat' },
@@ -57,10 +44,6 @@ const NAV = {
     audit: { route: 'audit.index', active: 'audit.*', icon: ShieldCheck, label: 'Audit & Keamanan' },
 };
 
-/**
- * Susunan menu per peran, dikelompokkan agar mudah dipindai.
- * Format item: kunci NAV atau [kunci NAV, label khusus].
- */
 const MENU_BY_ROLE = {
     leader: [
         { title: 'Ringkasan', items: [['dashboard', 'Dashboard Eksekutif']] },
@@ -102,10 +85,6 @@ function buildMenu(role) {
     }));
 }
 
-/* ─────────────────────────────────────────────────────────────
- * Komponen kecil
- * ───────────────────────────────────────────────────────────── */
-
 function LiveClock() {
     const [now, setNow] = useState(new Date());
 
@@ -129,22 +108,14 @@ function LiveClock() {
     );
 }
 
-function UserAvatar({ user, size = 'h-8 w-8', textSize = 'text-xs', ring = 'ring-white/10' }) {
+function UserAvatar({ user, size = 'h-8 w-8', textSize = 'text-xs' }) {
     if (user.avatar) {
-        return <img src={`/storage/${user.avatar}`} alt="" className={`${size} shrink-0 rounded-full object-cover ring-2 ${ring}`} />;
+        return <img src={`/storage/${user.avatar}`} alt="" className={`${size} shrink-0 rounded-full object-cover`} />;
     }
 
-    const initials = user.name
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((part) => part[0])
-        .join('')
-        .toUpperCase();
-
     return (
-        <div className={`${size} ${textSize} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-500 to-primary-800 font-bold text-white ring-2 ${ring}`}>
-            {initials}
+        <div className={`${size} ${textSize} flex shrink-0 items-center justify-center rounded-full bg-primary-700 font-semibold text-white`}>
+            {getInitials(user.name)}
         </div>
     );
 }
@@ -187,21 +158,16 @@ function FlashToast({ flash }) {
     );
 }
 
-/* ─────────────────────────────────────────────────────────────
- * Layout utama
- * ───────────────────────────────────────────────────────────── */
-
 export default function AuthenticatedLayout({ header, children }) {
     const { auth, flash } = usePage().props;
     const user = auth.user;
-    const roleInfo = ROLE_INFO[user.role] ?? ROLE_INFO.default;
+    const roleInfo = getRoleMeta(user.role);
     const menu = buildMenu(user.role);
 
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [confirmingLogout, setConfirmingLogout] = useState(false);
     const [loggingOut, setLoggingOut] = useState(false);
 
-    // Tutup sidebar mobile dengan tombol Escape & kunci scroll body saat terbuka
     useEffect(() => {
         if (!sidebarOpen) {
             return;
@@ -229,25 +195,21 @@ export default function AuthenticatedLayout({ header, children }) {
 
     const sidebar = (
         <div className="flex h-full flex-col">
-            {/* Brand */}
-            <div className="relative px-5 pb-5 pt-6">
+            <div className="border-b border-white/10 px-5 py-5">
                 <Link href={route('dashboard')} className="flex items-center gap-3 rounded-lg focus-visible:ring-offset-primary-950" onClick={() => setSidebarOpen(false)}>
-                    <ApplicationLogo className="h-11 w-11 shrink-0 drop-shadow" />
+                    <ApplicationLogo className="h-10 w-10 shrink-0" />
                     <div className="min-w-0 leading-tight">
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-gold-300">Inspektorat Jenderal</p>
                         <p className="text-sm font-bold text-white">Kementerian Dalam Negeri</p>
-                        <p className="mt-0.5 text-[11px] text-primary-200/70">Portal NOC · Pemantauan Jaringan</p>
+                        <p className="mt-0.5 text-[11px] text-primary-200/70">Portal NOC</p>
                     </div>
                 </Link>
             </div>
 
-            <div className="mx-5 h-px bg-gradient-to-r from-gold-500/50 via-white/10 to-transparent" aria-hidden="true" />
-
-            {/* Navigasi */}
-            <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5" aria-label="Navigasi utama">
+            <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5" aria-label="Navigasi utama">
                 {menu.map((group) => (
                     <div key={group.title}>
-                        <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary-300/60">{group.title}</p>
+                        <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-wider text-primary-300/60">{group.title}</p>
                         <ul className="space-y-0.5">
                             {group.items.map((item) => {
                                 const Icon = item.icon;
@@ -266,7 +228,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                             }`}
                                         >
                                             {isActive && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-r-full bg-gold-400" aria-hidden="true" />}
-                                            <Icon className={`h-[18px] w-[18px] shrink-0 ${isActive ? 'text-gold-300' : 'text-primary-300/70 group-hover:text-primary-100'}`} aria-hidden="true" />
+                                            <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-gold-300' : 'text-primary-300/70 group-hover:text-primary-100'}`} aria-hidden="true" />
                                             <span className="truncate">{item.label}</span>
                                         </Link>
                                     </li>
@@ -277,7 +239,6 @@ export default function AuthenticatedLayout({ header, children }) {
                 ))}
             </nav>
 
-            {/* Profil singkat */}
             <div className="border-t border-white/10 p-3">
                 <div className="flex items-center gap-3 rounded-lg px-2 py-2">
                     <UserAvatar user={user} size="h-9 w-9" />
@@ -312,17 +273,15 @@ export default function AuthenticatedLayout({ header, children }) {
             </a>
 
             {/* Sidebar desktop */}
-            <aside className="sticky top-0 z-40 hidden h-screen w-64 shrink-0 flex-col bg-primary-950 lg:flex">
-                <div className="h-1 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600" aria-hidden="true" />
+            <aside className="sticky top-0 z-40 hidden h-screen w-64 shrink-0 flex-col border-t-2 border-gold-500 bg-primary-950 lg:flex">
                 {sidebar}
             </aside>
 
             {/* Sidebar mobile */}
             {sidebarOpen && (
                 <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Menu navigasi">
-                    <div className="absolute inset-0 animate-fade-in bg-slate-900/60 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
-                    <aside className="relative flex h-full w-72 max-w-[85%] animate-slide-in-right flex-col bg-primary-950 shadow-2xl">
-                        <div className="h-1 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600" aria-hidden="true" />
+                    <div className="absolute inset-0 animate-fade-in bg-slate-900/60" onClick={() => setSidebarOpen(false)} />
+                    <aside className="relative flex h-full w-72 max-w-[85%] animate-slide-in-right flex-col border-t-2 border-gold-500 bg-primary-950 shadow-xl">
                         <button
                             type="button"
                             onClick={() => setSidebarOpen(false)}
@@ -338,7 +297,7 @@ export default function AuthenticatedLayout({ header, children }) {
 
             {/* Area utama */}
             <div className="flex min-w-0 flex-1 flex-col">
-                <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+                <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
                     <div className="flex min-h-16 items-center gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
                         <button
                             type="button"
@@ -353,7 +312,7 @@ export default function AuthenticatedLayout({ header, children }) {
 
                         <div className="flex shrink-0 items-center gap-4">
                             <LiveClock />
-                            <div className="hidden h-8 w-px bg-slate-200 lg:block" aria-hidden="true" />
+                            <div className="hidden h-7 w-px bg-slate-200 lg:block" aria-hidden="true" />
 
                             <Dropdown>
                                 <Dropdown.Trigger>
@@ -362,7 +321,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                         className="flex items-center gap-2 rounded-full p-0.5 pr-2 transition hover:bg-slate-100"
                                         aria-label="Menu akun"
                                     >
-                                        <UserAvatar user={user} ring="ring-slate-100" />
+                                        <UserAvatar user={user} />
                                         <span className="hidden max-w-[140px] truncate text-sm font-semibold text-slate-800 md:block">{user.name.split(' ')[0]}</span>
                                         <ChevronDown className="hidden h-4 w-4 text-slate-400 md:block" aria-hidden="true" />
                                     </button>
@@ -401,23 +360,16 @@ export default function AuthenticatedLayout({ header, children }) {
                 <footer className="border-t border-slate-200 bg-white px-4 py-4 sm:px-6 lg:px-8">
                     <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-1 text-xs text-slate-500 sm:flex-row">
                         <span>© {new Date().getFullYear()} Inspektorat Jenderal Kementerian Dalam Negeri Republik Indonesia</span>
-                        <span className="flex items-center gap-1.5">
-                            <span className="relative flex h-2 w-2" aria-hidden="true">
-                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                            </span>
-                            Sistem beroperasi normal · Portal NOC v2.0
-                        </span>
+                        <span>Portal NOC · v2.0</span>
                     </div>
                 </footer>
             </div>
 
             <FlashToast flash={flash} />
 
-            {/* Konfirmasi keluar */}
             <Modal show={confirmingLogout} onClose={() => setConfirmingLogout(false)} maxWidth="sm">
                 <div className="p-6 text-center">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 ring-1 ring-inset ring-red-100">
+                    <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-red-50">
                         <LogOut className="h-5 w-5 text-red-600" aria-hidden="true" />
                     </div>
                     <h3 className="text-base font-semibold text-slate-900">Keluar dari Portal NOC?</h3>

@@ -37,7 +37,7 @@ class RunNetworkMonitoring extends Command
                 $r['device_name'],
                 $r['ip_address'],
                 $r['status'],
-                $r['latency'] ? $r['latency'] . ' ms' : '—',
+                $r['latency'] ? $r['latency'].' ms' : '—',
             ])
         );
 

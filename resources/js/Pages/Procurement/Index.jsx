@@ -4,6 +4,7 @@ import EmptyState from '@/Components/EmptyState';
 import Modal from '@/Components/Modal';
 import PageHeader from '@/Components/PageHeader';
 import StatCard from '@/Components/StatCard';
+import { formatRupiah } from '@/lib/formatters';
 import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import {
@@ -86,9 +87,6 @@ export default function Index({ recommendations, devices, stats }) {
             },
         });
     };
-
-    const formatRupiah = (val) =>
-        new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val);
 
     const isLeader = user.role === 'leader';
     const canSubmit = ['admin', 'technician'].includes(user.role);

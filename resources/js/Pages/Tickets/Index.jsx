@@ -2,8 +2,9 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import EmptyState from '@/Components/EmptyState';
 import Modal from '@/Components/Modal';
 import PageHeader from '@/Components/PageHeader';
+import Pagination from '@/Components/Pagination';
 import TicketDetailModal from '@/Components/Modules/TicketDetailModal';
-import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import {
     CheckCircle2,
@@ -249,24 +250,7 @@ export default function Index({
                         />
                     )}
 
-                    {tickets.links && tickets.links.length > 3 && (
-                        <nav className="flex items-center justify-center gap-1 border-t border-slate-100 px-5 py-4" aria-label="Navigasi halaman">
-                            {tickets.links.map((link, i) => (
-                                <Link
-                                    key={i}
-                                    href={link.url || '#'}
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
-                                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                                        link.active
-                                            ? 'bg-primary-700 text-white shadow-sm'
-                                            : link.url
-                                                ? 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                                                : 'cursor-not-allowed text-slate-300'
-                                    }`}
-                                />
-                            ))}
-                        </nav>
-                    )}
+                    <Pagination links={tickets.links} className="border-t border-slate-100 px-5 py-4" />
                 </section>
             </div>
 

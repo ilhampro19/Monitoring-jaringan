@@ -19,7 +19,7 @@ class Enterprise80TablesFeatureTest extends TestCase
 
     public function test_ping_service_rejects_command_injection_payloads(): void
     {
-        $service = new NetworkPingService();
+        $service = new NetworkPingService;
 
         $this->assertTrue($service->isValidHost('127.0.0.1'));
         $this->assertTrue($service->isValidHost('itjen.kemendagri.go.id'));
